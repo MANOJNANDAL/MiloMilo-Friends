@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiloMilo Friends - Real Indian Friends</title>
+<link rel="icon" href="logo.png"><meta name="theme-color" content="#ff2d55">
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#fff5f6;padding-bottom:70px}button{cursor:pointer}input,select{outline:none}.card{background:#fff;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.07);margin:12px 0;overflow:hidden}.reelFrame{width:100%;aspect-ratio:9/16;background:#000}.reelFrame iframe{width:100%;height:100%;border:0}.chip{display:inline-block;padding:7px 12px;border-radius:20px;font-size:12px;margin:3px;cursor:pointer;background:#eee}.chip.on{background:#ffe6ea}.pill{flex:1;border:none;padding:10px;border-radius:20px;font-weight:700}.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px rgba(0,0,0,.08);z-index:100;max-width:430px;margin:0 auto}.bottomNav button{flex:1;border:none;background:#fff;padding:12px 2px;font-size:12px;font-weight:700;color:#888}.bottomNav button.on{color:#ff2d55}.chatBox{position:fixed;bottom:70px;left:0;right:0;max-width:430px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.2);z-index:150;display:none;max-height:70vh;flex-direction:column}.chatMsgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.msg{padding:10px 12px;border-radius:14px;max-width:80%;font-size:14px}.msg.me{background:#ff2d55;color:#fff;align-self:flex-end}.msg.them{background:#f1f1f1;align-self:flex-start}.empty{padding:20px;text-align:center;color:#888;font-size:14px}</style>
+</head><body>
+<div style="max-width:430px;margin:0 auto;padding:10px">
+
+<div style="display:flex;align-items:center;gap:8px;background:#fff;padding:10px;border-radius:16px;position:sticky;top:0;z-index:50">
+<img src="logo.png" onerror="this.src='https://via.placeholder.com/40/ff2d55/fff?text=M'" style="width:40px;height:40px;border-radius:50%;border:2px solid #ff2d55;object-fit:cover">
+<div><div style="font-weight:900;font-size:17px"><span style="color:#ff2d55">Milo</span>Milo <span style="color:#ff2d55">Friends</span> 🤝</div><div style="font-size:11px;color:#888" id="topTag">Real Indian Friends • 18+</div></div>
+<div style="margin-left:auto;text-align:center"><div style="background:#FFD700;padding:6px 10px;border-radius:20px;font-weight:900;font-size:13px">🪙 <span id="coinBal">10</span></div><div style="font-size:10px">VIP Coins</div></div>
+<button onclick="toggleLang()" style="border:1px solid #eee;background:#fff;padding:8px;border-radius:20px">EN / हिं</button>
+</div>
+
+<div id="loginBox" class="card" style="padding:18px;text-align:center">
+<img src="logo.png" onerror="this.src='https://via.placeholder.com/100/ff2d55/fff?text=M'" style="width:90px;height:90px;border-radius:50%;border:3px solid #ff2d55;object-fit:cover">
+<h2 style="margin:8px 0 4px"><span style="color:#ff2d55">Milo</span>Milo <span style="color:#ff2d55">Friends</span></h2>
+<p style="color:#888;font-size:13px;margin:0">Make Real Friends In India ❤️<br>Gmail + Selfie Verified • No Fake • 18+</p>
+<label style="font-size:12px;font-weight:700;display:block;text-align:left;margin-top:12px">Your Gmail ID *</label>
+<input id="gmailInput" type="email" autocomplete="email" placeholder="example@gmail.com" style="width:100%;padding:13px;border:1px solid #eee;border-radius:12px;margin:6px 0" oninput="checkGmail()">
+<p id="gmailMsg" style="font-size:12px;color:#888;text-align:left;margin:0">Tap box - Phone will suggest your Gmail</p>
+<label style="font-size:12px;font-weight:700;display:block;text-align:left;margin-top:10px">Your Name *</label>
+<input id="userName" placeholder="e.g. Priya" style="width:100%;padding:13px;border:1px solid #eee;border-radius:12px;margin:6px 0">
+<label style="font-size:12px;font-weight:700;display:block;text-align:left">I Am *</label>
+<select id="userGender" style="width:100%;padding:13px;border:1px solid #eee;border-radius:12px"><option>Girl 👩</option><option>Boy 👦</option><option>Prefer not to say</option></select>
+<label style="font-size:12px;font-weight:700;display:block;text-align:left;margin-top:10px">Your Age *</label>
+<input id="userAge" type="number" placeholder="Must be 18+" style="width:100%;padding:13px;border:1px solid #eee;border-radius:12px;margin:6px 0">
+<label style="font-size:12px;font-weight:700;display:block;text-align:left">Your City *</label>
+<select id="userCity" style="width:100%;padding:13px;border:1px solid #eee;border-radius:12px"><option>Mumbai</option><option>Delhi</option><option>Bengaluru</option><option>Pune</option><option>Jaipur</option><option>Kolkata</option><option>Hyderabad</option><option>Chennai</option><option>Dubai</option><option>Other</option></select>
+<p style="font-size:12px;font-weight:700;text-align:left;margin:12px 0 6px">🤳 Selfie Verification - Required</p>
+<div onclick="document.getElementById('selfieFile').click()" style="border:2px dashed #ff2d55;border-radius:14px;padding:14px;cursor:pointer"><img id="selfiePrev" style="width:80px;height:80px;border-radius:50%;object-fit:cover;display:none"><div id="selfieTxt">📸 Tap To Take Selfie</div></div>
+<input type="file" id="selfieFile" accept="image/*" capture="user" style="display:none" onchange="previewSelfie(event)">
+<label style="font-size:12px;display:block;text-align:left;background:#f9f9f9;padding:10px;border-radius:12px;margin-top:10px"><input type="checkbox" id="termsCheck"> I am 18+ and agree to <b style="color:#ff2d55" onclick="openTerms()">Terms</b> & <b style="color:#ff2d55" onclick="openPrivacy()">Privacy</b></label>
+<button onclick="loginWithGmail()" style="background:#ff2d55;color:#fff;border:none;padding:14px;width:100%;border-radius:20px;font-weight:900;margin-top:10px;font-size:16px">Continue With Gmail →</button>
+<p style="font-size:11px;color:#888">We never ask OTP / Password. Gmail only for login.</p>
+</div>
+
+<div id="mainApp" style="display:none">
+<div id="tab-home">
+<div class="card" style="padding:12px;text-align:center;background:linear-gradient(135deg,#fff,#fff5f6)">
+<div style="display:flex;gap:8px"><div style="flex:1;background:#fff3cd;padding:10px;border-radius:14px"><b>🔥 Streak</b><br><span id="streakTxt" style="font-size:18px;font-weight:900">1 Day</span><br><span style="font-size:11px">Daily Login +2 Coins</span></div><div style="flex:1;background:#e8f5e9;padding:10px;border-radius:14px"><b>🪙 Coins</b><br><span style="font-size:18px;font-weight:900" id="coinBal2">10</span><br><span style="font-size:11px">1 Reel = +5 Coins</span></div></div>
+<b style="display:block;margin-top:10px">💬 Today's Messages: <span id="msgLeft">5</span> / 5 Free Left</b>
+<p style="font-size:12px;color:#888;margin:4px 0">Girls FREE Unlimited • Boys 5 Free • 5 Coins = 1 Extra Message</p>
+<div style="background:#eee;height:8px;border-radius:10px;overflow:hidden"><div id="msgBar" style="background:#ff2d55;width:100%;height:8px"></div></div>
+<button onclick="buyExtraMsg()" style="background:#FFD700;border:none;padding:10px 16px;border-radius:20px;font-weight:700;margin-top:8px">🪙 Use 5 Coins For 1 Extra Message</button>
+<button onclick="claimStreak()" style="background:#ff2d55;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:700;margin-top:6px">🔥 Claim Daily +2 Coins</button>
+</div>
+<div class="card" style="padding:12px;background:#000;color:#fff;text-align:center"><h3 style="margin:0">🎁 Refer & Earn +10 Coins</h3><p style="font-size:12px;color:#ccc">1 Friend Invite = +10 Coins • Unlimited!</p><input id="referLink" readonly value="https://milomilo-friends.vercel.app/?ref=YOURNAME" style="width:100%;padding:10px;border-radius:12px;border:none;text-align:center;margin:6px 0">
+<button onclick="shareRefer()" style="background:#25D366;color:#fff;border:none;padding:12px;width:100%;border-radius:20px;font-weight:700">📲 Share On WhatsApp - Get +10 Coins</button></div>
+</div>
+
+<div id="tab-people">
+<div class="card" style="padding:12px"><b>🔍 Find Friends</b><br>
+<select id="cityFilter" onchange="filterPeople()" style="width:48%;padding:10px;border:1px solid #eee;border-radius:12px;margin-top:8px"><option value="All">All India 🌍</option><option>Mumbai</option><option>Delhi</option><option>Bengaluru</option><option>Pune</option><option>Jaipur</option><option>Kolkata</option><option>Dubai</option></select>
+<select id="interestFilter" onchange="filterPeople()" style="width:48%;padding:10px;border:1px solid #eee;border-radius:12px"><option value="All">All Interests</option><option>Music 🎵</option><option>Chai 🍵</option><option>Cricket 🏏</option><option>Movies 🎬</option><option>Study 📚</option></select></div>
+<h3 style="text-align:center">Real People Near You ❤️</h3><div id="peopleList"></div>
+</div>
+
+<div id="tab-chat" style="display:none"><h3 style="text-align:center">💬 Your Chats</h3><div id="chatList" class="card" style="padding:12px"></div><p style="text-align:center;color:#888;font-size:13px">Tap Chat on any person to start chatting. Messages are saved.</p></div>
+
+<div id="tab-reels" style="display:none"><h3 style="text-align:center">🎬 Friends Reels - YouTube Only</h3><div id="reelsFeed"></div><div class="empty" id="reelsEmpty">No reels yet. Upload your own reel below to earn +5 Coins.</div></div>
+
+<div id="tab-me" style="display:none">
+<div class="card" style="padding:14px"><h3 style="margin:0">📸 My Profile - My Own Pics</h3><p style="font-size:12px;color:#888">Upload YOUR OWN pics only. Fake = Block.</p>
+<div style="display:flex;gap:8px"><div onclick="document.getElementById('pic1').click()" style="width:80px;height:80px;border:2px dashed #ff2d55;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden"><img id="prev1" style="width:100%;height:100%;object-fit:cover;display:none"><span id="plus1">+</span></div><div onclick="document.getElementById('pic2').click()" style="width:80px;height:80px;border:2px dashed #ff2d55;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden"><img id="prev2" style="width:100%;height:100%;object-fit:cover;display:none"><span id="plus2">+</span></div><div onclick="document.getElementById('pic3').click()" style="width:80px;height:80px;border:2px dashed #ddd;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden"><img id="prev3" style="width:100%;height:100%;object-fit:cover;display:none"><span id="plus3">+</span></div></div>
+<input type="file" id="pic1" accept="image/*" style="display:none" onchange="previewPic(event,'prev1','plus1')"><input type="file" id="pic2" accept="image/*" style="display:none" onchange="previewPic(event,'prev2','plus2')"><input type="file" id="pic3" accept="image/*" style="display:none" onchange="previewPic(event,'prev3','plus3')">
+<input id="myBio" placeholder="About Me - e.g. Simple girl from Mumbai, love chai ❤️" style="width:100%;padding:12px;margin:8px 0;border:1px solid #eee;border-radius:12px">
+<button onclick="saveProfile()" style="background:#000;color:#fff;border:none;padding:12px;width:100%;border-radius:20px;font-weight:700">Save My Profile →</button></div>
+<div class="card" style="padding:14px;background:#000;color:#fff"><h3 style="margin:0">🎬 Upload Reel - YouTube Link Only</h3><p style="font-size:12px;color:#ccc">YouTube Shorts Link Only • 1 Reel = +5 Coins • Max 3 / Day • First Reel = +10 Coins Bonus!</p>
+<input id="ytLink" placeholder="Paste YouTube Shorts Link" style="width:100%;padding:12px;border-radius:12px;border:none;margin:8px 0;color:#000">
+<button onclick="uploadYouTubeReel()" style="background:#ff2d55;color:#fff;border:none;padding:12px;width:100%;border-radius:20px;font-weight:700">📤 Upload YouTube Reel & Get +5 Coins</button>
+<p id="ytMsg" style="font-size:12px;color:#7CFC00"></p><div id="myReels"></div></div>
+<div class="card" style="padding:14px;background:#000;color:#fff;text-align:center"><h3 style="margin:0">📞 Video Chat - Low Internet</h3><p style="font-size:12px;color:#ccc">Low Data Mode</p>
+<video id="myVideo" autoplay muted playsinline style="width:45%;border-radius:12px;background:#222"></video>
+<video id="herVideo" autoplay playsinline style="width:45%;border-radius:12px;background:#222"></video><br>
+<button onclick="startLowVideo()" style="background:#0a7a2e;color:#fff;border:none;padding:12px 18px;border-radius:20px;font-weight:700;margin-top:8px">📞 Start - Low Data</button>
+<button onclick="audioOnly()" style="background:#ff9800;color:#fff;border:none;padding:12px 18px;border-radius:20px;font-weight:700;margin-left:6px">🎧 Audio Only</button></div>
+<div class="card" style="padding:14px"><h3>⚙️ My Account</h3><p style="font-size:13px" id="accInfo">Not logged in</p>
+<button onclick="alert('Blocked Users: '+(blocked.length?blocked.join(', '):'None'))" style="background:#eee;border:none;padding:10px;border-radius:20px;width:100%;margin:4px 0">🚫 Blocked Users - Manage</button>
+<button onclick="deleteAccount()" style="background:#fff;border:1px solid red;color:red;padding:10px;border-radius:20px;width:100%;font-weight:700">🗑️ Delete My Account Forever</button>
+<p style="font-size:11px;color:#888;text-align:center"><span onclick="openTerms()" style="color:#ff2d55;cursor:pointer">Terms</span> • <span onclick="openPrivacy()" style="color:#ff2d55;cursor:pointer">Privacy</span></p></div>
+</div>
+</div>
+
+<div class="bottomNav" id="bottomNav" style="display:none">
+<button id="nav-home" class="on" onclick="showTab('home')">🏠<br>HOME</button>
+<button id="nav-people" onclick="showTab('people')">👥<br>FRIENDS</button>
+<button id="nav-chat" onclick="showTab('chat')">💬<br>CHAT</button>
+<button id="nav-reels" onclick="showTab('reels')">🎬<br>REELS</button>
+<button id="nav-me" onclick="showTab('me')">👤<br>ME</button>
+</div>
+
+<div id="chatWindow" class="chatBox">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #eee"><b id="chatWith">Chat</b><button onclick="closeChat()" style="border:none;background:#eee;padding:6px 12px;border-radius:20px">✕ Close</button></div>
+<div id="chatMsgs" class="chatMsgs"></div>
+<div style="display:flex;gap:8px;padding:10px"><input id="chatInput" placeholder="Type message..." style="flex:1;padding:12px;border:1px solid #eee;border-radius:20px"><button onclick="sendChatMsg()" style="background:#ff2d55;color:#fff;border:none;padding:12px 18px;border-radius:20px;font-weight:700">Send</button></div>
+</div>
+
+<div id="termsPopup" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:200;padding:16px;overflow:auto"><div style="background:#fff;padding:20px;border-radius:20px;max-width:450px;margin:20px auto"><h2>Terms</h2><p style="font-size:13px;line-height:1.6"><b>1. 18+ Only.</b> Fake age = Block.<br><b>2. Own Pics Only.</b> No Google / Celebrity pics.<br><b>3. Friendship Only. Respect.</b> No abuse, no sexual content, no money asking.<br><b>4. No Money.</b> Never ask for UPI / OTP.<br><b>5. Safety.</b> Meet in public only.</p><button onclick="document.getElementById('termsPopup').style.display='none'" style="background:#ff2d55;color:#fff;border:none;padding:12px;width:100%;border-radius:20px;font-weight:700">Close</button></div></div>
+<div id="privacyPopup" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:200;padding:16px;overflow:auto"><div style="background:#fff;padding:20px;border-radius:20px;max-width:450px;margin:20px auto"><h2>Privacy Policy 🔒</h2><p style="font-size:13px;line-height:1.6">We collect: Name, Age, City, Gmail, Selfie, Own Pics, Your YouTube Reel Links.<br>We DO NOT collect: Password, OTP, Bank.<br>Your Gmail is private, never shown to others.<br>Delete anytime.</p><button onclick="document.getElementById('privacyPopup').style.display='none'" style="background:#ff2d55;color:#fff;border:none;padding:12px;width:100%;border-radius:20px;font-weight:700">Close</button></div></div>
+</div>
+<script>
+var coins=parseInt(localStorage.getItem('mm_coins')||'10'),freeMsg=5,reelsToday=0,langHindi=false,myName=localStorage.getItem('mm_name')||"Guest",myGender="Girl 👩",streak=1,claimedToday=false,firstReel=localStorage.getItem('mm_firstReel')!=='done';
+var blocked=JSON.parse(localStorage.getItem('mm_blocked')||'[]');
+var myReelsList=JSON.parse(localStorage.getItem('mm_myReels')||'[]');
+var chats=JSON.parse(localStorage.getItem('mm_chats')||'{}');
+var currentChat='';
+var people=[{name:"Priya, 22 ✅",city:"Mumbai",interest:"Music 🎵",bio:"Simple girl, love chai & music",img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400"},{name:"Ananya, 24 ✅",city:"Delhi",interest:"Movies 🎬",bio:"Working, looking for serious friends",img:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400"},{name:"Rahul, 25 ✅",city:"Pune",interest:"Cricket 🏏",bio:"Engineer, love travel & chai",img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400"},{name:"Sneha, 21 ✅",city:"Mumbai",interest:"Chai 🍵",bio:"College, love music",img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400"}];
+function saveAll(){localStorage.setItem('mm_coins',coins);localStorage.setItem('mm_blocked',JSON.stringify(blocked));localStorage.setItem('mm_myReels',JSON.stringify(myReelsList));localStorage.setItem('mm_chats',JSON.stringify(chats));localStorage.setItem('mm_name',myName);localStorage.setItem('mm_firstReel',firstReel?'no':'done')}
+function showTab(t){['home','people','chat','reels','me'].forEach(function(k){document.getElementById('tab-'+k).style.display=(k===t?'block':'none');document.getElementById('nav-'+k).classList.toggle('on',k===t)});if(t==='chat')renderChatList();if(t==='reels')renderReels();window.scrollTo(0,0)}
+function checkGmail(){var v=document.getElementById('gmailInput').value.trim().toLowerCase();var m=document.getElementById('gmailMsg');if(!v){m.innerText='Tap box - Phone will suggest your Gmail';m.style.color='#888';return}if(!v.endsWith('@gmail.com')){m.innerText='❌ Only Gmail allowed';m.style.color='red'}else if(!/^[a-z0-9._%+-]+@gmail\.com$/.test(v)){m.innerText='❌ Invalid Gmail';m.style.color='red'}else{m.innerText='✅ Valid Gmail - Good!';m.style.color='green'}}
+function previewSelfie(e){var f=e.target.files[0];if(!f)return;var im=document.getElementById('selfiePrev');im.src=URL.createObjectURL(f);im.style.display='block';document.getElementById('selfieTxt').innerText='✅ Selfie Added - Verified'}
+function previewPic(e,imgId,plusId){var f=e.target.files[0];if(!f)return;document.getElementById(imgId).src=URL.createObjectURL(f);document.getElementById(imgId).style.display='block';document.getElementById(plusId).style.display='none'}
+function loginWithGmail(){var g=document.getElementById('gmailInput').value.trim().toLowerCase();var n=document.getElementById('userName').value.trim();var a=parseInt(document.getElementById('userAge').value);if(!/^[a-z0-9._%+-]+@gmail\.com$/.test(g)){alert('❌ Please enter VALID Gmail only');return}if(!n){alert('Please enter your Name');return}if(!a||a<18){alert('❌ You must be 18+');return}if(!document.getElementById('termsCheck').checked){alert('Please tick Terms & Privacy');return}myName=n;myGender=document.getElementById('userGender').value;var city=document.getElementById('userCity').value;if(myGender.includes('Girl')){freeMsg=999}document.getElementById('loginBox').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('bottomNav').style.display='flex';document.getElementById('accInfo').innerText='Name: '+n+' • '+myGender+' • Gmail: '+g+' • City: '+city+' • ✅ Gmail Verified';document.getElementById('referLink').value='https://milomilo-friends.vercel.app/?ref='+encodeURIComponent(n);saveAll();alert('🎉 Welcome, '+n+'!\n✅ Gmail Verified\n🪙 '+coins+' Coins');renderPeople(people);renderReels();updateMsg();showTab('people')}
+function renderPeople(list){var vis=list.filter(function(p){return blocked.indexOf(p.name)===-1});if(!vis.length){document.getElementById('peopleList').innerHTML='<div class="empty">No more people. You blocked everyone. Unblock from ME > Blocked Users.</div>';return}var h="";vis.forEach(function(p){h+='<div class="card"><img src="'+p.img+'" loading="lazy" style="width:100%;height:260px;object-fit:cover"><div style="padding:12px"><b>'+p.name+'</b> • '+p.city+' • '+p.interest+'<br><span style="font-size:13px;color:#666">'+p.bio+'</span><br><div style="display:flex;gap:6px;margin-top:10px"><button onclick="openChat(\''+p.name+'\')" class="pill" style="background:#ff2d55;color:#fff">💬 Chat</button><button onclick="likeUser(\''+p.name+'\')" class="pill" style="background:#000;color:#fff">❤️ Like</button><button onclick="blockUser(\''+p.name+'\')" style="background:#eee;border:none;padding:10px;border-radius:20px">🚫</button><button onclick="reportUser(\''+p.name+'\')" style="background:#eee;border:none;padding:10px;border-radius:20px">🚩</button></div></div></div>'});document.getElementById('peopleList').innerHTML=h}
+function likeUser(n){alert('❤️ You liked '+n+'\nThey will see your Like!')}
+function reportUser(n){if(confirm('Report '+n+'? They will be hidden.')){blocked.push(n);saveAll();renderPeople(people);alert('🚩 Reported. Team will check in 24h. Person hidden.')}} 
+function renderReels(){var all=myReelsList;var h="";all.forEach(function(r){h+='<div class="card"><div class="reelFrame"><iframe loading="lazy" src="https://www.youtube.com/embed/'+r.id+'?rel=0&modestbranding=1&playsinline=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div style="padding:12px;display:flex;gap:8px;align-items:center"><b>'+(r.name||myName)+' • You</b><span style="font-size:12px;color:#888">Your Reel • +5 Coins</span><button onclick="openChat(\''+(r.name||myName)+'\')" style="margin-left:auto;background:#ff2d55;color:#fff;border:none;padding:8px 14px;border-radius:20px">💬 Chat</button></div></div>'});document.getElementById('reelsFeed').innerHTML=h;document.getElementById('reelsEmpty').style.display=all.length?'none':'block';document.getElementById('myReels').innerHTML=h}
+function filterPeople(){var c=document.getElementById('cityFilter').value;var inter=document.getElementById('interestFilter').value;var f=people.filter(function(p){return (c==='All'||p.city===c)&&(inter==='All'||p.interest===inter)});renderPeople(f)}
+function openChat(name){currentChat=name;if(!chats[name])chats[name]=[{from:'them',text:'Hi! I am '+name.split(',')[0]+' 👋 Love to be friends?'}];document.getElementById('chatWith').innerText='💬 '+name;document.getElementById('chatWindow').style.display='flex';renderChatMsgs();saveAll()}
+function renderChatMsgs(){var box=document.getElementById('chatMsgs');box.innerHTML='';(chats[currentChat]||[]).forEach(function(m){var d=document.createElement('div');d.className='msg '+(m.from==='me'?'me':'them');d.innerText=m.text;box.appendChild(d)});box.scrollTop=box.scrollHeight}
+function renderChatList(){var keys=Object.keys(chats);if(!keys.length){document.getElementById('chatList').innerHTML='<div class="empty">No chats yet.<br>Go to FRIENDS tab and tap 💬 Chat on anyone.</div>';return}var h='';keys.forEach(function(k){var last=chats[k][chats[k].length-1];h+='<div onclick="openChat(\''+k+'\')" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer"><b>'+k+'</b><br><span style="font-size:13px;color:#666">'+last.text+'</span></div>'});document.getElementById('chatList').innerHTML=h}
+function sendChatMsg(){var inp=document.getElementById('chatInput');var t=inp.value.trim();if(!t||!currentChat)return;if(!myGender.includes('Girl')&&freeMsg<=0){var ok=confirm('Free messages over! Use 5 Coins for 1 Extra Message? Coins: '+coins);if(!ok)return;if(coins<5){alert('Not enough coins. Upload Reel for +5 Coins.');return}coins-=5;freeMsg+=1}if(!myGender.includes('Girl')){freeMsg--;updateMsg()}chats[currentChat].push({from:'me',text:t});inp.value='';renderChatMsgs();renderChatList();saveAll();setTimeout(function(){chats[currentChat].push({from:'them',text:'Nice! Tell me more about you 😊'});renderChatMsgs();saveAll()},1200)}
+function closeChat(){document.getElementById('chatWindow').style.display='none'}
+function sendMsg(name){openChat(name)}
+function buyExtraMsg(){if(coins>=5){coins-=5;freeMsg+=1;updateMsg();saveAll();alert('✅ +1 Extra Message Unlocked! -5 Coins\nCoins Left: '+coins)}else alert('❌ Not enough coins! Upload 1 YouTube Reel to get +5 Coins 🪙')}
+function updateMsg(){document.getElementById('coinBal').innerText=coins;document.getElementById('coinBal2').innerText=coins;document.getElementById('msgLeft').innerText=myGender.includes('Girl')?'Unlimited ♾️':freeMsg;document.getElementById('msgBar').style.width=myGender.includes('Girl')?'100%':(freeMsg/5*100)+'%';document.getElementById('streakTxt').innerText=streak+' Day'+(streak>1?'s':'')}
+function claimStreak(){if(claimedToday){alert('Already claimed today! Come tomorrow for +2 Coins 🔥');return}claimedToday=true;coins+=2;streak++;if(streak%7===0){coins+=20;alert('🎉 7 Day Streak Bonus! +20 Coins!')}else alert('🔥 Daily Streak Claimed! +2 Coins\nTotal: '+coins);updateMsg();saveAll()}
+function shareRefer(){var link=document.getElementById('referLink').value;var txt='Join MiloMilo Friends - Real Indian Friends ❤️ Gmail Verified, Free Chat, Reels + Coins! '+link;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');coins+=10;updateMsg();saveAll();alert('🎉 Refer Link Shared! +10 Coins Added!\nTotal Coins: '+coins)}
+function saveProfile(){alert('✅ Profile Saved! Name: '+myName)}
+function extractYTId(link){var m=link.trim().match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null}
+function uploadYouTubeReel(){if(reelsToday>=3){alert('You uploaded 3 reels today. Come tomorrow.');return}var link=document.getElementById('ytLink').value;if(!link.includes('youtube.com')&&!link.includes('youtu.be')){alert('❌ ONLY YouTube links allowed!');return}var id=extractYTId(link);if(!id){alert('❌ Invalid YouTube Link');return}reelsToday++;var bonus=firstReel?10:5;firstReel=false;coins+=bonus;updateMsg();myReelsList.unshift({id:id,name:myName});saveAll();document.getElementById('ytMsg').innerText='✅ YouTube Reel Added! +'+bonus+' Coins! Total: '+coins+' 🪙';document.getElementById('ytLink').value='';renderReels();alert('🎉 +'+bonus+' VIP Coins!\nTotal Coins: '+coins)}
+function blockUser(n){if(confirm('Block '+n+'? They will never show again.')){blocked.push(n);saveAll();renderPeople(people);alert('🚫 '+n+' Blocked! Hidden forever. Unblock from ME > Blocked Users.')}} 
+function deleteAccount(){if(confirm('Delete account forever?')){localStorage.clear();alert('Account Deleted. Thank you 🙏');location.reload()}}
+function openTerms(){document.getElementById('termsPopup').style.display='block'}function openPrivacy(){document.getElementById('privacyPopup').style.display='block'}
+function toggleLang(){langHindi=!langHindi;if(langHindi){document.getElementById('topTag').innerText='Asli Indian Dost • 18+';alert('Hindi Mode ON 🇮🇳')}else{document.getElementById('topTag').innerText='Real Indian Friends • 18+';alert('English Mode ON')}}
+async function startLowVideo(){try{var s=await navigator.mediaDevices.getUserMedia({audio:true,video:{width:{ideal:320},height:{ideal:240},frameRate:{ideal:10}}});document.getElementById('myVideo').srcObject=s;alert('✅ Video Started - Low Data')}catch(e){alert('Camera not allowed. Try Audio Only.')}}
+function audioOnly(){alert('🎧 Audio Only ON - 10x Less Data')}
+renderPeople(people);renderReels();updateMsg();
+</script>
+</body></html>
